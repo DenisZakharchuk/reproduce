@@ -1,5 +1,8 @@
 @baseUrl = http://localhost:5100
 
+### Download all customers encoded with MemoryPack
+GET {{baseUrl}}/api/customers/memorypack
+
 ### Initialize customer export; follow the 307 redirect to download the gzip JSONL file
 GET {{baseUrl}}/api/customers/export/init
 

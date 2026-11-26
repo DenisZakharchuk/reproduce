@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5180
+
+### Deprecated v1 contract; response includes api-deprecated-versions
+GET {{baseUrl}}/api/v1.0/products
+
+### Current v2 contract
+GET {{baseUrl}}/api/v2.0/products
+
+### v2 create succeeds
+POST {{baseUrl}}/api/v2.0/products
+Content-Type: application/json
+
+{
+  "name": "Desk lamp",
+  "sku": "LAMP-001",
+  "price": 29.99,
+  "currency": "USD"
+}
+
+### v2 validation returns 400 for invalid values
+POST {{baseUrl}}/api/v2.0/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "sku": "",
+  "price": 0,
+  "currency": "US"
+}
+
+### Discover the v1 contract
+GET {{baseUrl}}/openapi/v1.json
+
+### Discover the v2 contract
+GET {{baseUrl}}/openapi/v2.json

@@ -1,5 +1,6 @@
 using DataProvider.Models;
 using DataProvider.Services;
+using MemoryPack;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DataProvider.Controllers;
@@ -27,6 +28,22 @@ public class CustomersController : ControllerBase
         }
 
         return Ok(customers);
+    }
+
+    [HttpGet("memorypack")]
+    [Produces("application/x-memorypack")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetMemoryPackAsync(CancellationToken cancellationToken)
+    {
+        var customers = new List<Customer>();
+        await foreach (var customer in _customerService.GetCustomersAsync(cancellationToken)
+            .WithCancellation(cancellationToken))
+        {
+            customers.Add(customer);
+        }
+
+        var payload = MemoryPackSerializer.Serialize(customers);
+        return File(payload, "application/x-memorypack", "customers.mp");
     }
 
     [HttpGet("export/init")]

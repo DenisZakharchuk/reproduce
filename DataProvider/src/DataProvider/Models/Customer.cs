@@ -1,6 +1,9 @@
+using MemoryPack;
+
 namespace DataProvider.Models;
 
-public class Customer
+[MemoryPackable]
+public partial class Customer
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
